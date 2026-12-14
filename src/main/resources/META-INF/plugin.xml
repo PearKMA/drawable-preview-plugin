@@ -1,0 +1,51 @@
+<idea-plugin>
+    <id>com.testarossa.drawablepreview.completion</id>
+    <name>Android Drawable Preview &amp; Completion</name>
+    <vendor url="https://github.com/PearKMA/drawable-preview-plugin">testarossa</vendor>
+    <description><![CDATA[
+    <p>See your Android drawables while you code.</p>
+    <ul>
+      <li><b>Completion icons</b>: <code>R.drawable.*</code> and <code>R.mipmap.*</code> in Java and Kotlin
+          (including library <code>R</code> classes), and <code>@drawable/*</code>, <code>@mipmap/*</code> in XML,
+          show a thumbnail of the resource.</li>
+      <li><b>Side preview</b>: the documentation panel next to the completion popup shows a large preview,
+          the file used, its size and the available density variants.</li>
+      <li><b>Project tree</b>: files in <code>res/drawable*</code> and <code>res/mipmap*</code> show a thumbnail
+          instead of the generic file icon, in both the Android and the Project view.</li>
+    </ul>
+    <p>Supports PNG, JPG, WebP (9-patch drawn as a plain image) and vector drawables.
+       Thumbnails are decoded in the background and cached, so completion is never slowed down.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.java</depends>
+    <depends>org.jetbrains.kotlin</depends>
+    <depends>org.jetbrains.android</depends>
+    <!-- Registers the WebP ImageIO reader. Without it WebP files simply keep their default icon. -->
+    <depends optional="true" config-file="drawable-preview-webp.xml">intellij.webp</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <completion.contributor language="JAVA" order="first" id="drawablePreviewJava"
+                                implementationClass="dev.drawablepreview.completion.DrawableCompletionContributor"/>
+        <completion.contributor language="kotlin" order="first" id="drawablePreviewKotlin"
+                                implementationClass="dev.drawablepreview.completion.DrawableCompletionContributor"/>
+        <completion.contributor language="XML" order="first" id="drawablePreviewXml"
+                                implementationClass="dev.drawablepreview.completion.DrawableCompletionContributor"/>
+
+        <platform.backend.documentation.lookupElementTargetProvider order="first"
+                implementation="dev.drawablepreview.completion.DrawableDocumentationTargetProvider"/>
+
+        <fileIconProvider order="first" implementation="dev.drawablepreview.tree.DrawableFileIconProvider"/>
+        <projectViewNodeDecorator implementation="dev.drawablepreview.tree.ResourceGroupNodeDecorator"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="org.jetbrains.kotlin">
+        <!-- Works with both K1 and K2 Kotlin plugin modes. -->
+        <supportsKotlinPluginMode supportsK1="true" supportsK2="true"/>
+    </extensions>
+
+    <applicationListeners>
+        <listener class="dev.drawablepreview.render.ThumbnailVfsListener"
+                  topic="com.intellij.openapi.vfs.newvfs.BulkFileListener"/>
+    </applicationListeners>
+</idea-plugin>

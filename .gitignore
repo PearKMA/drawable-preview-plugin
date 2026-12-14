@@ -1,0 +1,7 @@
+.gradle/
+.intellijPlatform/
+build/
+.kotlin/
+.idea/
+.DS_Store
+PROMPT.md

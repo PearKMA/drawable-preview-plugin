@@ -1,0 +1,3 @@
+<!-- Loaded only when the bundled "intellij.webp" plugin is enabled. Nothing to register: its
+     ImageReaderSpi makes ImageIO.read() decode WebP, which ThumbnailRenderer uses as-is. -->
+<idea-plugin/>
